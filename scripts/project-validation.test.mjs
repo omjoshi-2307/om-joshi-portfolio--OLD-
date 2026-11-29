@@ -74,16 +74,30 @@ test('required public assets are present', () => {
 
 const appSource = readProjectFile('src/App.tsx');
 
-test('lazy route loading fallback announces status and respects reduced motion', () => {
+test('lazy route loading updates a persistent live region and respects reduced motion', () => {
   const fallback = appSource.match(
-    /const CaseStudyLoadingFallback:[\s\S]*?\n\);/
+    /const CaseStudyLoadingFallback:[\s\S]*?^};/m
   )?.[0];
 
   assert.ok(fallback, 'CaseStudyLoadingFallback should exist');
-  assert.match(fallback, /role="status"/);
-  assert.match(fallback, /aria-live="polite"/);
-  assert.match(fallback, /aria-hidden="true"[^>]*motion-reduce:animate-none/);
+  assert.match(fallback, /useEffect/);
+  assert.match(fallback, /onLoadingChange\(label\)/);
+  assert.match(fallback, /return \(\) => onLoadingChange\(''\)/);
+  assert.match(fallback, /aria-hidden="true"/);
+  assert.match(fallback, /motion-reduce:animate-none/);
   assert.doesNotMatch(fallback, /aria-busy/);
-  assert.match(appSource, /<CaseStudyLoadingFallback label="LOADING CASE STUDY\.\.\." \/>/);
-  assert.match(appSource, /<CaseStudyLoadingFallback label="LOADING PAGE\.\.\." \/>/);
+  assert.doesNotMatch(fallback, /role="status"|aria-live/);
+
+  const statusRegion = appSource.match(
+    /<div className="sr-only" role="status" aria-live="polite" aria-atomic="true">[\s\S]*?<\/div>/
+  )?.[0];
+
+  assert.ok(statusRegion, 'A persistent, initially empty status region should exist');
+  assert.ok(
+    appSource.indexOf(statusRegion) < appSource.indexOf('<AnimatePresence'),
+    'The status region should remain mounted outside the route Suspense boundary'
+  );
+  assert.match(appSource, /onLoadingChange=\{updateLoadingAnnouncement\}/);
+  assert.match(appSource, /label="LOADING CASE STUDY\.\.\."/);
+  assert.match(appSource, /label="LOADING PAGE\.\.\."/);
 });
