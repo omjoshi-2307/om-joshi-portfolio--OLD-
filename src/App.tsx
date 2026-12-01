@@ -128,13 +128,13 @@ const PortfolioShellView: React.FC = () => {
     return (
       <PageTransition key="404" routeKey="404">
         <Suspense
-            fallback={
-              <CaseStudyLoadingFallback
-                label="LOADING PAGE..."
-                onLoadingChange={updateLoadingAnnouncement}
-              />
-            }
-          >
+          fallback={
+            <CaseStudyLoadingFallback
+              label="LOADING PAGE..."
+              onLoadingChange={updateLoadingAnnouncement}
+            />
+          }
+        >
           <NotFoundPage onGoHome={() => navigate('/')} />
         </Suspense>
       </PageTransition>

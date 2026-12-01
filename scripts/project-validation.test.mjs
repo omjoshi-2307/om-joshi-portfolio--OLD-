@@ -72,10 +72,9 @@ test('required public assets are present', () => {
   }
 });
 
-
 const appSource = readProjectFile('src/App.tsx');
 
-test('lazy route loading updates a persistent live region', () => {
+test('lazy route loading updates a persistent live region and respects reduced motion', () => {
   const fallback = appSource.match(
     /const CaseStudyLoadingFallback:[\s\S]*?^};/m
   )?.[0];
@@ -85,6 +84,8 @@ test('lazy route loading updates a persistent live region', () => {
   assert.match(fallback, /onLoadingChange\(label\)/);
   assert.match(fallback, /return \(\) => onLoadingChange\(''\)/);
   assert.match(fallback, /aria-hidden="true"/);
+  assert.match(fallback, /motion-reduce:animate-none/);
+  assert.doesNotMatch(fallback, /aria-busy/);
   assert.doesNotMatch(fallback, /role="status"|aria-live/);
 
   const statusRegion = appSource.match(
