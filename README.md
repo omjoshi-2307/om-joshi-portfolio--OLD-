@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://om-joshi-portfolio.vercel.app/">
+  <a href="https://portfolio2307.vercel.app/">
     <img src="https://img.shields.io/badge/PORTFOLIO-722F37?style=for-the-badge&labelColor=722F37&color=E8DCC6" />
   </a>
   <a href="https://github.com/omjoshi-2307">
@@ -348,7 +348,7 @@ The separation of **components, data, configuration, styles, hooks, and utilitie
 
 <p align="center">
 
-<a href="https://om-joshi-portfolio.vercel.app/">
+<a href="https://portfolio2307.vercel.app/">
 <img src="https://img.shields.io/badge/PORTFOLIO-722F37?style=flat-square&logo=vercel&logoColor=E8DCC6"/>
 </a>
 
